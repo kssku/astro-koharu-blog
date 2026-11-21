@@ -177,10 +177,8 @@ const ownedCount = totalOwnedCount || allGames.length;
 <!-- 使用 define:vars 注入数据；含属性即视为 is:inline，此处显式声明 -->
 <script is:inline define:vars={{ games: allGames, topGenres }}>
   (function() {
-    if (!games || !games.length) {
-      document.getElementById('game-list-container').innerHTML = '<p class="empty-msg">没有游戏数据，请检查配置。</p>';
-      return;
-    }
+    // 无数据时模板不渲染列表容器，脚本必须提前退出，否则 getElementById 返回 null。
+    if (!games || !games.length) return;
 
     let currentSort = 'playtime';
     let currentGenre = 'all';
@@ -188,6 +186,7 @@ const ownedCount = totalOwnedCount || allGames.length;
     const container = document.getElementById('game-list-container');
     const sortSelect = document.getElementById('sort-select');
     const filteredCountEl = document.getElementById('filtered-count');
+    if (!container || !sortSelect || !filteredCountEl) return;
 
     // 分类标签点击事件
     document.querySelectorAll('.genre-tab').forEach(tab => {
