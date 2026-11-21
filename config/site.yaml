@@ -257,7 +257,7 @@ christmas:
 comment:
   provider: giscus
   giscus:
-    repo: kssku/kssku-blog
+    repo: kssku/blog-giscus
     repoId: R_kgDOTyJXeQ
     category: Announcements
     categoryId: DIC_kwDOTyJXec4DC7qg
