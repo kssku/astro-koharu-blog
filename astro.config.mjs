@@ -288,9 +288,8 @@ export default defineConfig({
       },
     },
   }),
-  prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'viewport',
-  },
+  // Cloudflare Workers 默认拒绝 prefetch 请求（返回 503 + cf-speculation-refused），
+  // 预取在线上完全无效且会刷控制台错误，因此关闭。
+  prefetch: false,
   trailingSlash: 'ignore',
 });

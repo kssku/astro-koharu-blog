@@ -20,7 +20,7 @@ site:
   # 网站描述 - 用于 SEO，会显示在搜索结果中
   description: "动漫 · 游戏 · 日常 · 技术"
   # 头像路径 - 把头像图片放在 public/img/ 下，或使用 CDN 链接
-  avatar: "https://cdn.jsdmirror.com/gh/kssku/images@main/wallpapers/pink/portrait/avatar.webp"
+  avatar: "https://cdn.jsdmirror.com/gh/kssku/blog-images@main/wallpapers/pink/portrait/avatar.webp"
   # 是否在页眉显示 LOGO
   showLogo: true
   # 作者全名 - 用于文章署名
@@ -76,19 +76,19 @@ categoryMap:
 featuredCategories:
   - link: life
     label: 随笔
-    image: https://cdn.jsdmirror.com/gh/kssku/images@main/wallpapers/blue/landscape/1.webp
+    image: https://cdn.jsdmirror.com/gh/kssku/blog-images@main/wallpapers/blue/landscape/1.webp
     description: 日常随想 · 生活记录
   - link: diary
     label: 日记
-    image: https://cdn.jsdmirror.com/gh/kssku/images@main/wallpapers/green/landscape/1.webp
+    image: https://cdn.jsdmirror.com/gh/kssku/blog-images@main/wallpapers/green/landscape/1.webp
     description: 日常琐事 · 个人日记
   - link: game
     label: 游戏评测
-    image: https://cdn.jsdmirror.com/gh/kssku/images@main/wallpapers/red/landscape/2.webp
+    image: https://cdn.jsdmirror.com/gh/kssku/blog-images@main/wallpapers/red/landscape/2.webp
     description: 游戏玩后感 · 推荐
   - link: anime
     label: 动漫评测
-    image: https://cdn.jsdmirror.com/gh/kssku/images@main/wallpapers/pink/landscape/3.webp
+    image: https://cdn.jsdmirror.com/gh/kssku/blog-images@main/wallpapers/pink/landscape/3.webp
     description: 动漫观后感 · 点评
 
 # =============================================================================
