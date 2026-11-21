@@ -7,7 +7,11 @@ export async function fetchUserCollections(
   limit = API_PAGE_SIZE,
   offset = 0,
 ): Promise<BangumiCollectionResponse> {
-  const url = new URL(`${BANGUMI_API_BASE}/users/${encodeURIComponent(userId)}/collections`);
+  const url = new URL(
+    `${BANGUMI_API_BASE}/users/${encodeURIComponent(userId)}/collections`,
+    // 生产环境的 BANGUMI_API_BASE 是同域相对路径 /api/bgm，new URL 需要 base。
+    globalThis.location?.origin,
+  );
   url.searchParams.set('subject_type', String(subjectType));
   url.searchParams.set('limit', String(limit));
   url.searchParams.set('offset', String(offset));
