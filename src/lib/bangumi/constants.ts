@@ -1,6 +1,9 @@
 import type { BangumiCollectionType, BangumiSubjectType } from '@/types/bangumi';
 
-export const BANGUMI_API_BASE = 'https://api.bgm.tv/v0';
+// api.bgm.tv 在中国大陆被 DNS 污染 / SNI 阻断，浏览器直连必然失败。
+// 生产环境走同域 Pages Function 代理（functions/api/bgm/[[path]].ts），
+// 开发环境直连线上代理，便于本机调试。
+export const BANGUMI_API_BASE = import.meta.env.DEV ? 'https://blog.kssku.top/api/bgm' : '/api/bgm';
 
 export const ITEMS_PER_PAGE = 12;
 export const API_PAGE_SIZE = 50;
