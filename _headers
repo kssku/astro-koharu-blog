@@ -1,7 +1,0 @@
-/admin/config.yml
-  Content-Type: application/x-yaml
-  Cache-Control: no-cache
-
-/oauth/*
-  Access-Control-Allow-Origin: *
-  Cache-Control: no-cache
