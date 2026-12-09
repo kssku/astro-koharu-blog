@@ -24,3 +24,9 @@
   Cache-Control: public, max-age=600
 /sitemap-0.xml
   Cache-Control: public, max-age=600
+
+# 安全头（不影响缓存规则，CF 会按 header 名合并）
+/*
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
