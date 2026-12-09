@@ -68,15 +68,21 @@ function listTarEntries(archivePath: string): string[] {
 
 /**
  * 从 tar.gz 中提取 manifest.json 内容（不解压整个文件）
+ *
+ * GNU tar 的成员名匹配是严格字面量：打包时用 `-C dir .` 会生成 `./manifest.json`，
+ * 此时 `-O manifest.json` 会报「归档中找不到」；bsdtar 则两种都认。
+ * 因此两种成员名都尝试一次。
  */
 export function tarExtractManifest(archivePath: string): string | null {
-  const result = spawnSync('tar', ['-xzf', archivePath, '-O', 'manifest.json'], {
-    encoding: 'utf-8',
-    cwd: PROJECT_ROOT,
-    stdio: ['pipe', 'pipe', 'pipe'],
-  });
-  if (result.status === 0 && result.stdout) {
-    return result.stdout;
+  for (const member of ['manifest.json', './manifest.json']) {
+    const result = spawnSync('tar', ['-xzf', archivePath, '-O', member], {
+      encoding: 'utf-8',
+      cwd: PROJECT_ROOT,
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+    if (result.status === 0 && result.stdout) {
+      return result.stdout;
+    }
   }
   return null;
 }
