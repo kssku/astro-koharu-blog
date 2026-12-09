@@ -121,8 +121,10 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
         </>
       ) : (
         <>
-          <h2 class="shadow-text font-chill-round text-5xl/[1.2]">{siteConfig?.alternate}</h2>
-          <h1 class="shadow-text font-chill-round mt-3 text-5xl/[1.2] font-bold tracking-widest">{siteConfig?.title}</h1>
+          <h2 class="shadow-text font-chill-round text-3xl/[1.2] sm:text-5xl/[1.2]">{siteConfig?.alternate}</h2>
+          <h1 class="shadow-text font-chill-round mt-3 text-3xl/[1.2] font-bold tracking-widest sm:text-5xl/[1.2]">
+            {siteConfig?.title}
+          </h1>
           <p class="shadow-text mt-5 text-sm">= {siteConfig?.subtitle} =</p>
         </>
       )

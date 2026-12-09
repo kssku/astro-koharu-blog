@@ -11,6 +11,7 @@ import { LazyMotionProvider } from '@components/common/LazyMotionProvider';
 import { preloadSettingsPanel } from '@components/settings/SettingsPanel';
 import { bgmConfig, christmasConfig } from '@constants/site-config';
 import { useIsMounted } from '@hooks/useIsMounted';
+import { useIsMobile } from '@hooks/useMediaQuery';
 import { useTranslation } from '@hooks/useTranslation';
 import { Icon } from '@iconify/react';
 import { cn } from '@lib/utils';
@@ -88,11 +89,17 @@ function FloatingButton({
 export default function FloatingGroup() {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(true);
+  const isMobile = useIsMobile();
   const isDrawerOpen = useStore($isDrawerOpen);
   const isChristmasEnabled = useStore(christmasEnabled);
   const isBgmPanelOpen = useStore($bgmPanelOpen);
   const isSettingsOpen = useStore($isSettingsOpen);
   const isBgmWidgetEnabled = useStore(bgmWidgetEnabled);
+
+  // 移动端默认收起，避免按钮组遮挡正文。
+  useEffect(() => {
+    if (isMobile) setIsExpanded(false);
+  }, [isMobile]);
 
   // Initialize christmas & settings state on mount
   useEffect(() => {
@@ -108,7 +115,7 @@ export default function FloatingGroup() {
   return (
     <LazyMotionProvider>
       <m.div
-        className="fixed right-4 bottom-4 z-50 flex flex-col gap-2 text-primary"
+        className="fixed right-2 bottom-2 z-50 flex flex-col gap-1.5 text-primary sm:right-4 sm:bottom-4 sm:gap-2"
         animate={{
           x: isHidden ? 200 : 0,
           opacity: isHidden ? 0 : 1,
