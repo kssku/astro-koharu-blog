@@ -24,7 +24,3 @@
   Cache-Control: public, max-age=600
 /sitemap-0.xml
   Cache-Control: public, max-age=600
-
-# 页面 HTML：浏览器每次回验，CF 边缘缓存 10 分钟
-/*
-  Cache-Control: public, max-age=0, s-maxage=600, must-revalidate
